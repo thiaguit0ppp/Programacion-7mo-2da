@@ -1,7 +1,7 @@
 import Targeta from "./Targeta"
 
 export default function Listado({personas}){
-    return(<div>
+    return(<div style={{flex:3}}>
         <h1>Componente listado</h1>
         <div className="Listado">
             {personas.map((personas, index) =>
@@ -9,6 +9,7 @@ export default function Listado({personas}){
                 documento={personas.documento}
                 nombres={personas.nombres}
                 apellidos={personas.apellidos}
+                alumno={personas.alumno}
             />
             )}
         </div>
