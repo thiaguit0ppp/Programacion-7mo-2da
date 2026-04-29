@@ -10,6 +10,8 @@ export default function Listado({personas}){
                 nombres={personas.nombres}
                 apellidos={personas.apellidos}
                 alumno={personas.alumno}
+                anio={personas.anio}
+                curso={personas.curso}
             />
             )}
         </div>
