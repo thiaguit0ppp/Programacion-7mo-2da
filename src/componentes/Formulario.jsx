@@ -1,27 +1,14 @@
-import {useState} from "react";
+import  usePersona  from "../hooks/usePersona"
 
 export default function Formulario({guardar}){
-    const [documento, setDocumento] = useState("");
-    const [apellidos, setApellidos] = useState("");
-    const [nombres, setNombres] = useState("");
-    const [rol, setRol] = useState("");
-    const [anio, setAnio] = useState("");
-    const [curso, setCurso] = useState("");
+    const [persona, setDatosPersona] = usePersona();
 
     const hanlderDubmit = (e) =>{
         e.preventDefault();
-        console.log({documento, apellidos, nombres, rol, anio, curso})
 
-        const alumno = rol === "alumno";
-        const persona={
-            documento,
-            apellidos,
-            nombres,
-            alumno,
-            anio,
-            curso
-        }
-        guardar(persona);
+        const alumno = persona.rol === "alumno";
+        const id = (new Date()).getTime()
+        guardar({...persona, alumno, id});
     }
 
     return(
@@ -31,31 +18,31 @@ export default function Formulario({guardar}){
                 <input 
                     type="text" 
                     placeholder="Documentos"
-                    onChange={ (e) => setDocumento(e.target.value)}
-                    value={documento}
+                    onChange={ (e) => setDatosPersona("documento", e.target.value)}
+                    value={persona.documento}
                     />
                 <input 
                     type="text" 
                     placeholder="Apellidos"
-                    onChange={ (e) => setApellidos(e.target.value)}
-                    value={apellidos}
+                    onChange={ (e) => setDatosPersona("apellidos", e.target.value)}
+                    value={persona.apellidos}
                     />
                 <input 
                     type="text" 
                     placeholder="Nombres"
-                    onChange={ (e) => setNombres(e.target.value)}
-                    value={nombres}
+                    onChange={ (e) => setDatosPersona("nombres", e.target.value)}
+                    value={persona.nombres}
                     />
                 <select
-                    onChange={ (e) => setRol(e.target.value)}
-                    value={rol}
+                    onChange={ (e) => setDatosPersona("rol", e.target.value)}
+                    value={persona.rol}
                 >
                     <option value="alumno">Alumno</option>
                     <option value="docente">Docente</option>
                 </select>
                 <select
-                    onChange={ (e) => setAnio(e.target.value)}
-                    value={anio}
+                    onChange={ (e) => setDatosPersona("anio", e.target.value)}
+                    value={persona.anio}
                 >
                     <option value="1">1 año</option>
                     <option value="2">2 año</option>
@@ -65,8 +52,8 @@ export default function Formulario({guardar}){
                     <option value="6">6 año</option>
                 </select>
                 <select
-                    onChange={ (e) => setCurso(e.target.value)}
-                    value={curso}
+                    onChange={ (e) => setDatosPersona("curso", e.target.value)}
+                    value={persona.curso}
                 >
                     <option value="1">1 division</option>
                     <option value="2">2 division</option>
